@@ -62,11 +62,11 @@ class LauncherManifestTest {
         assertEquals("\${appLabel}", app.getAttribute("android:label"))
         val gradle = File("build.gradle.kts").readText()
         assertTrue(gradle.contains("manifestPlaceholders[\"appLabel\"] = when {"))
-        assertTrue(gradle.contains("runBuild -> \"DSH Run\""))
-        assertTrue(gradle.contains("sideBuild -> \"DSH Go 测试\""))
-        assertTrue(gradle.contains("else -> \"DSH Go\""))
+        assertTrue(gradle.contains("runBuild -> \"凌霄中枢 预览\""))
+        assertTrue(gradle.contains("sideBuild -> \"凌霄中枢 测试\""))
+        assertTrue(gradle.contains("else -> \"凌霄中枢\""))
         // Notification titles say the same name.
-        assertEquals("DSH Go", AppStrings.APP_NAME)
+        assertEquals("凌霄中枢", AppStrings.APP_NAME)
         // Launcher entries, Recents and the share sheet all take the application's label.
         for (element in app.children("activity") + app.children("activity-alias")) {
             assertEquals(element.getAttribute("android:name"), "", element.getAttribute("android:label"))
