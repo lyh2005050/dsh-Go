@@ -99,7 +99,7 @@ void main() {
 
   test('accent presets are the app\'s presets', () {
     final accent = File('$appDir/lib/themes/accent.dart').readAsStringSync();
-    final match = RegExp(r'static const presets = \[([^\]]*)\]').firstMatch(accent)!;
+    final match = RegExp(r'static (?:const|final) presets = \[([^\]]*)\]').firstMatch(accent)!;
     expect(match.group(1)!.split(',').map((s) => s.trim()), UiSchema.accentPresets);
   });
 
