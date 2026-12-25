@@ -118,11 +118,12 @@ jobs:
           echo "Signed with key alias $KEY_ALIAS"
 
       - name: Build arm64 release APK
-        env:
+        run: |
           # Pin the NDK so tawcroot's strict revision check does not pick the
-          # runner's preinstalled default NDK.
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/${{ env.NDK_VERSION }}
-        run: tooling/build-apk.sh --release --no-companion -f arm64
+          # runner's preinstalled default NDK. ANDROID_HOME is a runner shell
+          # env var (not declared in this workflow's env), so resolve it here.
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/${NDK_VERSION}"
+          tooling/build-apk.sh --release --no-companion -f arm64
 
       - name: Remove the signing key
         if: always()
