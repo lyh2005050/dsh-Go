@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../themes/theme_pack.dart';
 import '../../wallpaper/clip_texture.dart';
+import '../../wallpaper/rose_background.dart';
 import '../../wallpaper/wallpaper_frames.dart';
 import '../../wallpaper/wallpaper_render.dart' show WallpaperBake;
 import '../common/progressive_blur.dart';
@@ -86,7 +87,9 @@ class _AppBackdropState extends State<AppBackdrop> {
   @override
   Widget build(BuildContext context) {
     final s = DshSurfaces.of(context);
-    final picture = widget.picture;
+    // 未显式给壁纸时,铺内置粉渐变图;图未就绪(或测试环境)则回退主题渐变。
+    final picture = widget.picture ??
+        (RoseBackground.image == null ? null : BackdropPicture(image: RoseBackground.image));
     var pack = _PackLook.of(context);
     // The wallpaper comes first: the pack's picture isn't even decoded under it.
     final key = picture == null ? pack?.key : null;

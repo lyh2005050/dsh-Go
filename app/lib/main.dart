@@ -26,6 +26,7 @@ import 'ui/fx/waves/distortion_wave.dart';
 import 'ui/settings/font_licenses.dart';
 import 'ui/tavern/tavern_home_page.dart';
 import 'ui/theme/theme.dart';
+import 'wallpaper/rose_background.dart';
 
 Future<void> main([List<String> args = const []]) => runWithFrameProbe(() => _startApp(args));
 
@@ -41,6 +42,7 @@ Future<void> _startApp([List<String> args = const []]) async {
     AppLanguageController.load(),
     LaunchController.begin(),
     LocalPaths.load(),
+    RoseBackground.precache(),
     AgentBackendChoiceController.preload(defaultHost: isDesktop ? HostRef.thisComputer : HostRef.local),
   ]);
   // MIT / OFL notices must ship with the APK, not just the sources.
