@@ -259,8 +259,11 @@ class AppAccent {
     hazeDark: Color(0xFF4A4D52),
   );
 
+  /// 凌霄粉:导航站玫粉(#E04B8F),由主色推导全套色阶并过对比度守卫。
+  static final rose = AppAccent.derive(const Color(0xFFE04B8F), id: 'rose', label: '凌霄粉');
+
   /// 设置页里的顺序。
-  static const presets = [mist, daiqing, dusk, turquoise, amber, graphite];
+  static final presets = [mist, daiqing, dusk, turquoise, amber, graphite, rose];
 
   static const customId = 'custom';
   static const wallpaperId = 'wallpaper';

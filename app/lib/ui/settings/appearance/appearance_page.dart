@@ -472,10 +472,11 @@ class PalettePicker extends ConsumerWidget {
   /// How tall the row is at this text size. It lays out with a
   /// [LayoutBuilder], which a column measuring intrinsic heights (the
   /// first-run pages) cannot ask: such a column gives it this height.
-  static double heightFor(BuildContext context) {
+  static double heightFor(BuildContext context, {int rows = 1}) {
     final label = PickerGrid.labelStyle(context, selected: true);
     final line = MediaQuery.textScalerOf(context).scale(label.fontSize!) * (label.height ?? 1.35);
-    return 2 * PickerGrid.inset + disc + 2 * (ringGap + ringWidth) + PickerGrid.labelGap + line;
+    final row = disc + 2 * (ringGap + ringWidth) + PickerGrid.labelGap + line;
+    return 2 * PickerGrid.inset + rows * row + (rows - 1) * PickerGrid.gap;
   }
 
   /// Swatch disc, its ring, and the widest a slot (disc + name) gets.
@@ -520,14 +521,9 @@ class PalettePicker extends ConsumerWidget {
         final slots = [for (final item in items) SizedBox(width: width, child: item)];
         return Padding(
           padding: EdgeInsets.fromLTRB(side, PickerGrid.inset, side, PickerGrid.inset),
-          child: custom
-              ? Wrap(alignment: WrapAlignment.spaceBetween, runSpacing: PickerGrid.gap, children: slots)
-              // First-run pages measure this six-palette row with heightFor.
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: slots,
-                ),
+          // Wrap lets the preset discs drop to a second row on narrow phones;
+          // [custom] only decides whether the hue-wheel slot is appended.
+          child: Wrap(alignment: WrapAlignment.spaceBetween, runSpacing: PickerGrid.gap, children: slots),
         );
       },
     );
