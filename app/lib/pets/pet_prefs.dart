@@ -15,8 +15,8 @@ import 'pet_state.dart';
 /// The pets that ship with the app, in picker order.
 const builtInPets = ['deepy-whale', 'whale-girl', 'pink-fish'];
 
-/// The default pet. 凌霄粉主题：默认选内置粉色系的小粉鱼。
-const defaultPetId = 'pink-fish';
+/// The default pet.
+const defaultPetId = 'deepy-whale';
 
 /// Explicit choice for the existing Android overlay. Pixel remains the default.
 enum PetOverlayRenderer {
