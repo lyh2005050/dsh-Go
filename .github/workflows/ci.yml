@@ -463,7 +463,10 @@ jobs:
   runtime:
     name: Runtime, bridge and memory replay
     needs: changes
-    if: needs.changes.outputs.runtime == 'true'
+    # Forks lack the maintainer's self-hosted runner, real DSH prefix and relay
+    # host this bridge/replay suite depends on; skip it there so the fork CI gate
+    # is not held hostage by an environment it cannot reproduce.
+    if: needs.changes.outputs.runtime == 'true' && github.repository_owner == 'ccch1mneyyy'
     runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 40
     env:
@@ -743,6 +746,6 @@ jobs:
       - if: >-
           needs.changes.result != 'success' || contains(needs.*.result, 'failure') ||
           contains(needs.*.result, 'cancelled') ||
-          (needs.changes.outputs.memory == 'true' && needs.runtime.result != 'success') ||
+          (github.repository_owner == 'ccch1mneyyy' && needs.changes.outputs.memory == 'true' && needs.runtime.result != 'success') ||
           (github.event_name == 'pull_request' && needs.changes.outputs.ios_runtime == 'true' && needs.ios-runtime.result != 'success')
         run: exit 1
