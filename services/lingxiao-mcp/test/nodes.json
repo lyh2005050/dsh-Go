@@ -1,0 +1,1 @@
+{"ok": true, "source": "probe", "nodes": [{"name": "源站 6395", "up": true, "ms": 0, "note": "dashy 主站"}, {"name": "西安机", "up": true, "ms": 50, "note": "SSH 口探活"}, {"name": "zzj3", "up": true, "ms": 39, "note": "SSH 口探活"}, {"name": "香港机", "up": true, "ms": 0, "note": "HTTPS 探活"}], "up": 4, "total": 4, "checked_at": "11:17:40"}

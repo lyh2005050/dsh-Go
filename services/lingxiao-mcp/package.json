@@ -1,0 +1,18 @@
+{
+  "name": "lingxiao-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "凌霄中枢 MCP server：通过标准 MCP stdio 暴露自建后端的天气、节点探活、短波频率表与导航链接查询。",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "lingxiao-mcp": "src/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.mjs"
+  }
+}
