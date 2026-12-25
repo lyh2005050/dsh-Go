@@ -259,7 +259,7 @@ void main() {
       // Plugin installed with a theme: active theme MUST remain null (no auto-hijack).
       expect(container.read(pluginThemePacksProvider), hasLength(1));
       expect(container.read(activeThemePackProvider), isNull);
-      expect(container.read(accentProvider), AppAccent.mist);
+      expect(container.read(accentProvider), AppAccent.rose);
 
       // User explicitly selects it.
       final mapped = container.read(pluginThemePacksProvider).single.pack;
@@ -295,7 +295,7 @@ void main() {
       expect(container.read(activeThemePackProvider), isNull);
       expect(container.read(pluginThemeFallbackReasonProvider), PluginThemeFallbackReason.safeMode);
       expect(container.read(appearanceProvider).themePackId, mapped.id);
-      expect(container.read(accentProvider), AppAccent.mist);
+      expect(container.read(accentProvider), AppAccent.rose);
 
       // Exit safe mode: plugin theme restores automatically.
       safeMode = false;

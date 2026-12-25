@@ -309,10 +309,10 @@ class CustomLaunch {
 /// the app doesn't reach the system's launch window. test/launch/launch_colors_test.dart reads
 /// colors.xml to keep them equal.
 abstract final class LaunchColors {
-  static const mistTop = Color(0xFFEBF1FE);
-  static const mistBottom = Color(0xFFF6F7FC);
-  static const nightTop = Color(0xFF1D222C);
-  static const nightBottom = Color(0xFF1B1C23);
+  static const mistTop = Color(0xFFF3D3E2);
+  static const mistBottom = Color(0xFFF49BC6);
+  static const nightTop = Color(0xFF3B2430);
+  static const nightBottom = Color(0xFF2E1826);
 
   /// The wordmark: the default palette's main text on each.
   static const ink = Color(0xFF1E232E);
