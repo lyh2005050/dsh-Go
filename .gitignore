@@ -46,6 +46,8 @@ site/build/
 
 # Release assets (tooling/release_assets.py)
 /dist/
+# Local staged engine bundle for the fork CI debug APK (large, shipped as a Release asset)
+.engine-stage/
 
 # Reproducible private OHOS rg regex build
 runtime/ohos/process/build/
