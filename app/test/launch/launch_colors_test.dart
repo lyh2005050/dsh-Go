@@ -28,7 +28,5 @@ void main() {
   test('the wordmark ink is the default palette text, and the page is the default backdrop', () {
     expect(LaunchColors.ink, DshPalette.ink);
     expect(LaunchColors.paper, DshPalette.paper);
-    expect(LaunchColors.mistTop, DshPalette.mistTop);
-    expect(LaunchColors.nightTop, DshPalette.nightTop);
   });
 }

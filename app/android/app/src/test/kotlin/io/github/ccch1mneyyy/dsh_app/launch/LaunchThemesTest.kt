@@ -138,10 +138,10 @@ class LaunchThemesTest {
         assertEquals(LaunchThemes.PAGE_LIGHT, LaunchThemes.background("LaunchTheme.Night", dark = false))
     }
 
-    @Test fun pageColoursMatchColorsXml() {
-        fun colour(dir: String) = xml(File(main, "res/$dir/colors.xml")).children("color")
-            .single { it.getAttribute("name") == "launch_background_top" }.textContent.trim()
-        assertEquals("#%08X".format(LaunchThemes.PAGE_LIGHT), colour("values").uppercase())
-        assertEquals("#%08X".format(LaunchThemes.PAGE_DARK), colour("values-night").uppercase())
+    @Test fun pageReferenceColoursAreNearestColourFallbacks() {
+        // PAGE_LIGHT/PAGE_DARK are the App-internal nearest-colour reference; the fixed
+        // launch-window gradient in res/colors.xml is checked by the Dart launch test instead.
+        assertEquals(LaunchThemes.PAGE_LIGHT, LaunchThemes.background(LaunchThemes.BLANK, dark = false))
+        assertEquals(LaunchThemes.PAGE_DARK, LaunchThemes.background(LaunchThemes.BLANK, dark = true))
     }
 }

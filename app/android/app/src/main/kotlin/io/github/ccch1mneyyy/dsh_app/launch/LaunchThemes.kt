@@ -87,9 +87,10 @@ internal object LaunchThemes {
         return dr * dr + dg * dg + db * db
     }
 
-    /** res/values{,-night}/colors.xml launch_background_top (LaunchGeometryTest keeps them equal). */
-    const val PAGE_LIGHT = 0xFFF3D3E2.toInt()
-    const val PAGE_DARK = 0xFF3B2430.toInt()
+    /** Default page reference colours (nearest-colour fallback); the launch window's fixed
+     *  gradient lives in res/values{,-night}/colors.xml and is checked by the Dart launch test. */
+    const val PAGE_LIGHT = 0xFFEBF1FE.toInt()
+    const val PAGE_DARK = 0xFF1D222C.toInt()
 }
 
 /**

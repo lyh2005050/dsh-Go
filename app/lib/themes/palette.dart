@@ -34,7 +34,7 @@ import 'surfaces.dart';
 abstract final class DshPalette {
   // ══ 浅色:晨雾 ══════════════════════════════════════════
   /// 页面渐变顶 · 晨雾蓝(与 DSH 官方 deepseek-50 同族)。
-  static const mistTop = Color(0xFFF3D3E2);
+  static const mistTop = Color(0xFFEBF1FE);
 
   /// 页面渐变底 · 近白微紫。
   static const mistBottom = Color(0xFFF6F7FC);
@@ -71,7 +71,7 @@ abstract final class DshPalette {
   static const shadowInk = Color(0xFF0B152D);
 
   // ══ 深色:深海石板 ══════════════════════════════════════
-  static const nightTop = Color(0xFF3B2430);
+  static const nightTop = Color(0xFF1D222C);
   static const nightBottom = Color(0xFF1B1C23);
   static const night = Color(0xFF1C1F28);
   static const nightLowest = Color(0xFF14171E);
