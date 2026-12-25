@@ -28214,6 +28214,9 @@ class L10nKo extends L10n {
   String get shellAccentGraphite => '슬레이트';
 
   @override
+  String get shellAccentRose => '로즈';
+
+  @override
   String get shellHideTurnFooter => '턴 하단 정보';
 
   @override

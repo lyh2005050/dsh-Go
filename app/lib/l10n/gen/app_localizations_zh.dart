@@ -28068,6 +28068,9 @@ class L10nZh extends L10n {
   String get shellAccentGraphite => '石墨';
 
   @override
+  String get shellAccentRose => '凌霄粉';
+
+  @override
   String get shellHideTurnFooter => '回合脚注';
 
   @override

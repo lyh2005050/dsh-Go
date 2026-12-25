@@ -51347,6 +51347,12 @@ abstract class L10n {
   /// **'石墨'**
   String get shellAccentGraphite;
 
+  /// No description provided for @shellAccentRose.
+  ///
+  /// In zh, this message translates to:
+  /// **'凌霄粉'**
+  String get shellAccentRose;
+
   /// No description provided for @shellHideTurnFooter.
   ///
   /// In zh, this message translates to:

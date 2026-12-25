@@ -87,9 +87,12 @@ class _AppBackdropState extends State<AppBackdrop> {
   @override
   Widget build(BuildContext context) {
     final s = DshSurfaces.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     // 未显式给壁纸时,铺内置粉渐变图;图未就绪(或测试环境)则回退主题渐变。
     final picture = widget.picture ??
-        (RoseBackground.image == null ? null : BackdropPicture(image: RoseBackground.image));
+        (RoseBackground.image == null
+            ? null
+            : BackdropPicture(image: RoseBackground.image, veiled: true));
     var pack = _PackLook.of(context);
     // The wallpaper comes first: the pack's picture isn't even decoded under it.
     final key = picture == null ? pack?.key : null;
@@ -117,6 +120,7 @@ class _AppBackdropState extends State<AppBackdrop> {
                     picture: picture,
                     pack: pack,
                     pixelRatio: MediaQuery.maybeDevicePixelRatioOf(context) ?? 1.0,
+                    dark: dark,
                   ),
                 ),
               ),
@@ -152,13 +156,24 @@ class _AppBackdropState extends State<AppBackdrop> {
 /// first frame is on the texture.
 @immutable
 class BackdropPicture {
-  const BackdropPicture({required this.image, this.from, this.fade = kAlwaysCompleteAnimation, this.live, this.video});
+  const BackdropPicture({
+    required this.image,
+    this.from,
+    this.fade = kAlwaysCompleteAnimation,
+    this.live,
+    this.video,
+    this.veiled = false,
+  });
 
   final ui.Image? image;
   final ui.Image? from;
   final Animation<double> fade;
   final BackdropLive? live;
   final BackdropVideo? video;
+
+  /// 内置粉渐变图:深色模式下需在其上叠一层暗色压层,避免亮粉底影响夜间对比。
+  /// 用户自定义壁纸不置位,保持原样。
+  final bool veiled;
 
   @override
   bool operator ==(Object other) =>
@@ -167,10 +182,11 @@ class BackdropPicture {
       other.from == from &&
       other.fade == fade &&
       other.live == live &&
-      other.video == video;
+      other.video == video &&
+      other.veiled == veiled;
 
   @override
-  int get hashCode => Object.hash(image, from, fade, live, video);
+  int get hashCode => Object.hash(image, from, fade, live, video, veiled);
 }
 
 /// A clip over the bake of its first frame: what the bake did to its still (the framing, the
@@ -1018,6 +1034,7 @@ class BackdropVeil extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = DshSurfaces.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final frame = BackdropFrame.maybeOf(context);
     final scope = _BackdropScope.of(context);
     final area = frame?.area ?? MediaQuery.sizeOf(context);
@@ -1042,6 +1059,7 @@ class BackdropVeil extends StatelessWidget {
           // still gets the theme's glows and texture.
           pack: scope == null ? _PackLook.of(context) : scope.pack,
           pixelRatio: pixelRatio,
+          dark: dark,
         ),
       ),
     );
@@ -1401,6 +1419,7 @@ class _BackdropPainter extends CustomPainter {
     BackdropPicture? picture,
     _PackLook? pack,
     double pixelRatio = 1.0,
+    bool dark = false,
   }) {
     // A cross-fade, a moving picture's next frame, the pack's picture landing or moving.
     final extra = <Listenable?>[picture?.live?.frames, pack?.picture].nonNulls.toList();
@@ -1415,6 +1434,7 @@ class _BackdropPainter extends CustomPainter {
       picture,
       pack,
       pixelRatio,
+      dark,
       signals,
     );
   }
@@ -1429,6 +1449,7 @@ class _BackdropPainter extends CustomPainter {
     this.picture,
     this.pack,
     this.pixelRatio,
+    this.dark,
     this.signals,
   ) : super(repaint: signals);
 
@@ -1451,6 +1472,9 @@ class _BackdropPainter extends CustomPainter {
 
   /// Screen density used to downscale high-sigma live blurs to match baked density.
   final double pixelRatio;
+
+  /// 深色模式:对内置粉图叠一层暗色压层。
+  final bool dark;
 
   /// What this repaints on, for a [_VeilPainter] to repaint with it.
   final Listenable? signals;
@@ -1488,6 +1512,13 @@ class _BackdropPainter extends CustomPainter {
           paintLive(canvas, size, live!, frame, region: visible, pixelRatio: pixelRatio);
         }
         if (fading) canvas.restore();
+        // 深色模式:内置粉图叠一层暗色压层,保证夜间观感与文字对比;用户壁纸不处理。
+        if (dark && picture.veiled) {
+          canvas.drawRect(
+            visible ?? (Offset.zero & size),
+            Paint()..color = Color.fromRGBO(0, 0, 0, 0.30),
+          );
+        }
       }
     }
     if (area != null) canvas.restore();

@@ -28163,6 +28163,9 @@ class L10nJa extends L10n {
   String get shellAccentGraphite => 'スレート';
 
   @override
+  String get shellAccentRose => 'ローズ';
+
+  @override
   String get shellHideTurnFooter => 'ターンフッター';
 
   @override

@@ -29803,6 +29803,9 @@ class L10nEs extends L10n {
   String get shellAccentGraphite => 'Grafito';
 
   @override
+  String get shellAccentRose => 'Rosa';
+
+  @override
   String get shellHideTurnFooter => 'Pie de turno';
 
   @override

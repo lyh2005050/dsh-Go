@@ -30641,6 +30641,9 @@ class L10nRu extends L10n {
   String get shellAccentGraphite => 'Графит';
 
   @override
+  String get shellAccentRose => 'Роза';
+
+  @override
   String get shellHideTurnFooter => 'Подпись хода';
 
   @override

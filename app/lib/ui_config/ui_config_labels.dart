@@ -11,6 +11,7 @@ Map<String, String> get _presetNames => {
   'turquoise': appL10n.shellAccentTurquoise,
   'amber': appL10n.shellAccentAmber,
   'graphite': appL10n.shellAccentGraphite,
+  'rose': appL10n.shellAccentRose,
 };
 
 Map<UiHideItem, String> get _hideNames => {

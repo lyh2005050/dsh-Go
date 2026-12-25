@@ -29434,6 +29434,9 @@ class L10nEn extends L10n {
   String get shellAccentGraphite => 'Slate';
 
   @override
+  String get shellAccentRose => 'Rose';
+
+  @override
   String get shellHideTurnFooter => 'Turn footer';
 
   @override
