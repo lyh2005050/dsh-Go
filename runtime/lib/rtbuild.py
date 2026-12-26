@@ -774,6 +774,11 @@ def _decompress(name, body):
             from compression import zstd  # Python >= 3.14
             return zstd.decompress(body)
         except ImportError:
+            pass
+        try:
+            import zstandard as _zs
+            return _zs.ZstdDecompressor().decompressobj().decompress(body)
+        except ImportError:
             return subprocess.run(["zstd", "-dc"], input=body, stdout=subprocess.PIPE, check=True).stdout
     return body
 
