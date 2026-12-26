@@ -203,6 +203,8 @@ export function createDeletionSeam(storage, { acquire, parseGeneration, notFound
       // The requested session plus every subagent session under it, parents before leaves.
       const nodes = [id];
       const held = [];
+      const sweepDirs = [];
+      let sweepSlots = false;
       let operation;
       try {
         // The per-session leases below do not span siblings or storage instances.
@@ -297,6 +299,8 @@ export function createDeletionSeam(storage, { acquire, parseGeneration, notFound
           await rm(cascadeFile(id));
           await syncDir(slot(id));
         }
+        for (const entry of held) sweepDirs.push(entry.dir);
+        sweepSlots = true;
       } finally {
         try {
           const releases = await Promise.allSettled(held.map((entry) => entry.release()));
@@ -304,7 +308,15 @@ export function createDeletionSeam(storage, { acquire, parseGeneration, notFound
         }
         finally {
           try { await operation?.release(); }
-          finally { for (const node of nodes) { draining.delete(node); pending.delete(node); } }
+          finally {
+            for (const node of nodes) { draining.delete(node); pending.delete(node); }
+            // 成功收尾后清扫本次留痕：slot 墓碑/锁目录与会话空壳目录。
+            // 失败路径 sweepSlots 仍为 false，保留 marker 供重试。
+            if (sweepSlots) {
+              for (const node of nodes) await rm(slot(node), { recursive: true, force: true }).catch(() => {});
+              for (const dir of sweepDirs) await rm(dir, { recursive: true, force: true }).catch(() => {});
+            }
+          }
         }
       }
     },
