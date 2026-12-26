@@ -5676,6 +5676,7 @@ class L10nEs extends L10n {
 
   @override
   String get botsPetPinkFish => 'Pez rosa';
+
   @override
   String get botsPetOrangeKitten => 'Gatito naranja';
 

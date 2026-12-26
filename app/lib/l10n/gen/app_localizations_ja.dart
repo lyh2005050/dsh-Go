@@ -5373,6 +5373,7 @@ class L10nJa extends L10n {
 
   @override
   String get botsPetPinkFish => 'ピンクの魚';
+
   @override
   String get botsPetOrangeKitten => 'オレンジの子猫';
 

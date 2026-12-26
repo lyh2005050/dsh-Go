@@ -15,7 +15,7 @@
     "wide": {"x": 4, "y": 2, "w": 152, "h": 155},
     "sleeping": {"x": 4, "y": 7, "w": 152, "h": 150},
     "byAnim": {},
-    "wideAnims": [],
+    "wideAnims": ["drag"],
     "sleepingAnims": []
   },
   "animations": {
@@ -28,6 +28,16 @@
       "loop": true,
       "ms": 2000,
       "frames": [{"i": 0, "ms": 2000}]
+    },
+    "drag": {
+      "sheet": "idle.png",
+      "frameW": 160,
+      "frameH": 160,
+      "cols": 1,
+      "box": {"x": 0, "y": -12, "w": 160, "h": 160},
+      "loop": true,
+      "ms": 1500,
+      "frames": [{"i": 0, "ms": 1500}]
     }
   },
   "idlePool": {"everyMs": {"mean": 120000, "min": 45000, "max": 300000}, "anims": []},
@@ -47,7 +57,9 @@
   "bonus": {},
   "tiers": {},
   "timings": {},
-  "reactions": {},
+  "reactions": {
+    "drag": "drag"
+  },
   "roam": {"anim": "idle", "faces": "front"},
   "sleep": {"afterMs": 60000}
 }
