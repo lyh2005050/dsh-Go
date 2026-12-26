@@ -56,7 +56,7 @@ void main() {
         case 'openBackgroundProtectionSettings':
           return opens;
         case 'backgroundSettings':
-          return {'vendor': 'vivo', 'label': 'DSH Go'};
+          return {'vendor': 'vivo', 'label': '凌霄中枢'};
         default:
           return null;
       }
