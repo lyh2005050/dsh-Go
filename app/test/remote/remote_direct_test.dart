@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dsh_app/remote/relay/dsh_remote_backend.dart';
 import 'package:dsh_app/remote/relay/relay_backend.dart';
-import 'package:dsh_app/remote/relay/webrtc_peer.dart';
 import 'package:dsh_app/remote/link_status.dart';
 import 'package:dsh_app/state/hosts_state.dart';
 
@@ -13,16 +12,16 @@ import 'package:dsh_app/remote/secret_store.dart';
 
 void main() {
   for (final legacy in <bool?>[null, false, true]) {
-    test('automatic transport is enabled immediately, including legacy preference $legacy', () async {
+    test('relay-only: no peer connector even for legacy preference $legacy', () async {
       SharedPreferences.setMockInitialValues({'remote_direct_p2p': ?legacy});
       final c = ProviderContainer(overrides: [secretStoreProvider.overrideWithValue(MemorySecretStore())]);
       addTearDown(c.dispose);
       final backend = c.read(relayBackendProvider) as DshRemoteRelayBackend;
-      expect(backend.peerConnector, flutterPeerConnector);
+      expect(backend.peerConnector, isNull);
       expect(
         backend.account.peerConnector,
-        flutterPeerConnector,
-        reason: 'first connect does not wait for preferences',
+        isNull,
+        reason: 'P2P direct link is disabled in this fork',
       );
       await pumpEventQueue();
       expect((await SharedPreferences.getInstance()).containsKey('remote_direct_p2p'), isFalse);

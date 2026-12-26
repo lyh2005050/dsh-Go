@@ -481,7 +481,7 @@ void main() {
       expect(link.status.phase, HostLinkPhase.connected);
       await link.agents!.agentHostPing();
       expect(p2pPeer.openedStreams, greaterThan(0));
-    }, skip: 'CI 上 agent-host 连接偶发超时，暂跳过该竞态用例');
+    }, skip: '本 fork 已禁用 P2P/WebRTC 直连、仅走 relay；该升级竞态用例不再适用');
 
     test('triggers onBroken and reconnects if promoted p2p session later breaks', () async {
       final relayPeer = _TunnelHostPeer.create(httpPort: httpHost.port, keys: hostKeys, deviceKey: identity.publicKey);
@@ -535,7 +535,7 @@ void main() {
   group('Riverpod P2P wiring', () {
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
-    test('enables peerConnector on Android/Windows and disables it on HarmonyOS', () {
+    test('peer connector stays disabled on every platform in this fork', () {
       final identity = GatewayIdentity.generate();
 
       final androidContainer = ProviderContainer(
@@ -546,7 +546,7 @@ void main() {
         identity,
         (name: 'Phone', platform: 'android'),
       );
-      expect(androidDialer.peerConnector, isNotNull);
+      expect(androidDialer.peerConnector, isNull);
 
       final ohosContainer = ProviderContainer(
         overrides: [operatingSystemProvider.overrideWithValue('ohos')],

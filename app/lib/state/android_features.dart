@@ -24,7 +24,12 @@ final androidSystemFeaturesProvider = Provider<bool>(
 );
 
 /// Whether flutter_webrtc has an implementation here, for DSH Remote's direct path.
-final webRtcAvailableProvider = Provider<bool>((ref) => webRtcOn(ref.watch(operatingSystemProvider)));
+///
+/// This fork ships P2P/WebRTC direct links disabled: the remote connection stays on the
+/// relay only. The provider always resolves to false so neither the computer dialer nor the
+/// relay backend ever gets a peer connector; [webRtcOn] itself stays the plain OS capability
+/// check for tests.
+final webRtcAvailableProvider = Provider<bool>((ref) => false);
 
 bool androidSystemFeaturesOn(String os) => os != 'ohos' && os != 'ios';
 
