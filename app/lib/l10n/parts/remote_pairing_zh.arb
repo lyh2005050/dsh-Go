@@ -63,7 +63,7 @@
   },
   "remotePairSwitchServer": "切换服务器并继续",
   "remotePairScanAgain": "重新扫码",
-  "remotePairErrInvalidCode": "这不是 DSH Go 的配对二维码",
+  "remotePairErrInvalidCode": "这不是凌霄中枢的配对二维码",
   "remotePairErrOtherServer": "这个二维码来自另一个 Remote 服务器",
   "remotePairErrUnsupported": "这个 Remote 服务器还不支持扫码配对",
   "remotePairErrExpired": "二维码已过期或已使用，请在电脑重新生成",
