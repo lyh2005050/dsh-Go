@@ -472,7 +472,7 @@ void main() {
     testWidgets('an app older than minApp shows the plugin but no install', (tester) async {
       await pumpScreen(tester);
       await openSheet(tester, '同声翻译');
-      final button = tester.widget<FilledButton>(find.widgetWithText(FilledButton, '需要凌霄中枢 9.0.0 或更高版本'));
+      final button = tester.widget<FilledButton>(find.widgetWithText(FilledButton, '需要凌霄中枢9.0.0 或更高版本'));
       expect(button.onPressed, isNull);
       expect(find.text('需要凌霄中枢'), findsOneWidget);
       expect(find.text('安装到本机'), findsNothing);
