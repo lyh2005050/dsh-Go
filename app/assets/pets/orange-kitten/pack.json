@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "orange-kitten",
+  "name": "小橘猫",
+  "author": "dsh-go",
+  "license": "dsh-go 原创形象，作者授权 dsh-go 使用",
+  "source": "AI 生成的立绘，单帧待机",
+  "pixelArt": false,
+  "scale": 1,
+  "canvas": {"w": 160, "h": 160},
+  "anchor": {"x": 80, "baseline": 152},
+  "contentBox": {"x": 8, "y": 6, "w": 144, "h": 150},
+  "hitBoxes": {
+    "default": {"x": 8, "y": 6, "w": 144, "h": 150},
+    "wide": {"x": 4, "y": 2, "w": 152, "h": 155},
+    "sleeping": {"x": 4, "y": 7, "w": 152, "h": 150},
+    "byAnim": {},
+    "wideAnims": [],
+    "sleepingAnims": []
+  },
+  "animations": {
+    "idle": {
+      "sheet": "idle.png",
+      "frameW": 160,
+      "frameH": 160,
+      "cols": 1,
+      "box": {"x": 0, "y": 0, "w": 160, "h": 160},
+      "loop": true,
+      "ms": 2000,
+      "frames": [{"i": 0, "ms": 2000}]
+    }
+  },
+  "idlePool": {"everyMs": {"mean": 120000, "min": 45000, "max": 300000}, "anims": []},
+  "states": {
+    "idle": ["idle"],
+    "thinking": ["idle"],
+    "working": ["idle"],
+    "juggling": ["idle"],
+    "sweeping": ["idle"],
+    "notification": ["idle"],
+    "attention": ["idle"],
+    "error": ["idle"],
+    "carrying": ["idle"],
+    "sleeping": ["idle"],
+    "waking": ["idle"]
+  },
+  "bonus": {},
+  "tiers": {},
+  "timings": {},
+  "reactions": {},
+  "roam": {"anim": "idle", "faces": "front"},
+  "sleep": {"afterMs": 60000}
+}

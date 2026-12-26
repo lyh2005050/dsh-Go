@@ -5364,6 +5364,8 @@ class L10nZh extends L10n {
 
   @override
   String get botsPetPinkFish => '小粉鱼';
+  @override
+  String get botsPetOrangeKitten => '小橘猫';
 
   @override
   String get botsPetNone => '不显示';

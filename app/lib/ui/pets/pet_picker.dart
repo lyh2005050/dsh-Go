@@ -33,6 +33,7 @@ Map<String, String> get petNames => {
   'deepy-whale': appL10n.botsPetDeepy,
   'whale-girl': appL10n.botsPetWhaleGirl,
   'pink-fish': appL10n.botsPetPinkFish,
+  'orange-kitten': appL10n.botsPetOrangeKitten,
   noPetId: appL10n.botsPetNone,
 };
 

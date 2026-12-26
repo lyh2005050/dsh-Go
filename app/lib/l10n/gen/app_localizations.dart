@@ -9865,6 +9865,12 @@ abstract class L10n {
   /// **'小粉鱼'**
   String get botsPetPinkFish;
 
+  /// No description provided for @botsPetOrangeKitten.
+  ///
+  /// In zh, this message translates to:
+  /// **'小橘猫'**
+  String get botsPetOrangeKitten;
+
   /// No description provided for @botsPetNone.
   ///
   /// In zh, this message translates to:

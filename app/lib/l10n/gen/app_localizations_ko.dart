@@ -5382,6 +5382,8 @@ class L10nKo extends L10n {
 
   @override
   String get botsPetPinkFish => '분홍 물고기';
+  @override
+  String get botsPetOrangeKitten => '주황 고양이';
 
   @override
   String get botsPetNone => '표시 안 함';

@@ -5879,6 +5879,8 @@ class L10nRu extends L10n {
 
   @override
   String get botsPetPinkFish => 'Розовая рыбка';
+  @override
+  String get botsPetOrangeKitten => 'Рыжий котёнок';
 
   @override
   String get botsPetNone => 'Не показывать';
